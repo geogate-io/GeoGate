@@ -10,7 +10,7 @@ endif()
 
 add_library(geogate_python ${SRCFILES})
 add_dependencies(geogate_python geogate_shared)
-target_include_directories(geogate_python PRIVATE ${ESMF_F90COMPILEPATHS})
+target_link_libraries(geogate_python PRIVATE esmf)
 
 if(GEOGATE_USE_PYTHON)
   target_include_directories(geogate_python PRIVATE ${CONDUIT_INCLUDE_DIRS})
