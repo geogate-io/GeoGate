@@ -3,7 +3,7 @@ set(SRCFILES geogate_internalstate.F90
              geogate_share.F90
              geogate_types.F90)
 add_library(geogate_shared ${SRCFILES})
-target_include_directories(geogate_shared PRIVATE ${ESMF_F90COMPILEPATHS})
+target_link_libraries(geogate_shared PRIVATE esmf)
 install(TARGETS geogate_shared
         EXPORT  geogate_shared
         ARCHIVE DESTINATION lib

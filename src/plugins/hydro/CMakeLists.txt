@@ -11,7 +11,7 @@ endif()
 
 add_library(geogate_hydro ${SRCFILES})
 add_dependencies(geogate_hydro geogate_shared)
-target_include_directories(geogate_hydro PRIVATE ${ESMF_F90COMPILEPATHS})
+target_link_libraries(geogate_hydro PRIVATE esmf)
 
 if(GEOGATE_USE_HYDRO)
   target_include_directories(geogate_hydro PRIVATE ${NETCDF_INCLUDE_DIR})

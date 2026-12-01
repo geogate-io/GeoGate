@@ -122,7 +122,6 @@ set(CMAKE_Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/mod)
 ###############################################################################
 
 add_library(geogate STATIC  ${geogate_src_files})
-target_include_directories(geogate PRIVATE ${ESMF_F90COMPILEPATHS}) 
 target_link_libraries(geogate PRIVATE esmf)
 
 # Support for I/O, which is provided by ESMF/NUOPC
