@@ -34,6 +34,16 @@ if(NOT ESMF_FOUND)
   find_package(ESMF 8.6.0 REQUIRED)
 endif()
 
+# GeoGate's own cmake/FindESMF.cmake (above) creates a plain "esmf" imported
+# target, but if ESMF was already found by an ancestor scope (e.g. the
+# top-level ufs-weather-model build, which uses find_package(ESMF MODULE)
+# and creates the namespaced "ESMF::ESMF" target instead), that block never
+# runs and "esmf" is never defined. Alias it once here so every GeoGate
+# subdirectory can keep linking against the plain "esmf" name unconditionally.
+if(NOT TARGET esmf AND TARGET ESMF::ESMF)
+  add_library(esmf ALIAS ESMF::ESMF)
+endif()
+
 # Find Catalyst
 if(GEOGATE_USE_CATALYST)
   message("ParaView Catalyst plugin is activated.")
